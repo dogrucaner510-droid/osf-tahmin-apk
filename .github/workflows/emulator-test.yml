@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths: ["app/**", "test/**", ".github/workflows/emulator-test.yml"]
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -46,3 +49,10 @@ jobs:
         with:
           name: ekran-goruntuleri
           path: screenshots/
+      - name: Ekran görüntülerini dala yaz
+        if: always()
+        run: |
+          mkdir -p /tmp/sg && cp screenshots/*.png /tmp/sg/ || exit 0
+          cd /tmp/sg && git init -q -b ekran-goruntuleri && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Ekran görüntüleri ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ekran-goruntuleri
