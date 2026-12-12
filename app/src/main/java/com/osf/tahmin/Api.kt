@@ -55,7 +55,7 @@ class Settings(context: Context) {
     var key: String
         get() = prefs.getString("key", null)?.takeIf { it.isNotBlank() } ?: BuildConfig.SERVICE_KEY
         set(v) = prefs.edit().putString("key", v.trim()).apply()
-    val isConfigured: Boolean get() = url.startsWith("https://")
+    val isConfigured: Boolean get() = url.startsWith("https://") || url.startsWith("http://10.0.2.2")
 }
 
 class Api(private val settings: Settings) {
